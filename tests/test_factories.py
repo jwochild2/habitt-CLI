@@ -1,4 +1,4 @@
-"""Проверка фабрик фильтров."""
+"""Проверка фабрик фильтров"""
 
 from datetime import date
 from unittest import TestCase

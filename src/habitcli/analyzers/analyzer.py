@@ -71,7 +71,7 @@ def habit_stats(habit, today=None):
     """Считает показатели одной привычки"""
     today = today or date.today()
 
-    # Даты разбираем один раз для всех расчётов.
+    # Даты разбираем один раз для всех расчётов
     days = get_days(habit, today)
     done = frequency(days, today)
     return {
@@ -103,7 +103,7 @@ class HabitTracker:
     def from_habits_list(cls, habits):
         """Создаёт трекер из готового списка привычек"""
         if not isinstance(habits, list):
-            raise ValueError("Входные данные должны быть списком.")
+            raise ValueError("Входные данные должны быть списком")
 
         for habit in habits:
             if not isinstance(habit, dict):

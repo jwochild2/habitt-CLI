@@ -31,7 +31,7 @@ def build_result(habits, mode, today=None):
     today = today or date.today()
 
     if mode == "process":
-        # Для process нужна только текущая серия, не вся статистика.
+        # Для process нужна только текущая серия, не вся статистика
         result = []
         for habit in tracker:
             days = get_days(habit, today)
@@ -57,7 +57,7 @@ def build_result(habits, mode, today=None):
             "categories": group_by_category(tracker),
         }
 
-    raise ValueError("Неизвестный режим работы.")
+    raise ValueError("Неизвестный режим работы")
 
 
 def save_result(result, path):

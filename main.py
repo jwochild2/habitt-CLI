@@ -48,9 +48,9 @@ def main(argv=None):
 
     try:
         setup_logging(args.verbose)
-        logging.info("Запуск трекера. Режим: %s", args.mode)
+        logging.info("Запуск трекера - режим: %s", args.mode)
         if args.input.resolve() == args.output.resolve():
-            raise ValueError("Входной и выходной файлы должны отличаться.")
+            raise ValueError("Входной и выходной файлы должны отличаться")
         tracker = HabitTracker.from_json(args.input)
         logging.info("Загружено привычек: %s", len(tracker))
 
@@ -66,7 +66,7 @@ def main(argv=None):
 
         habits = HabitPipeline(filters)(tracker)
         if not habits:
-            logging.warning("Подходящих привычек нет.")
+            logging.warning("Подходящих привычек нет")
         result = build_result(habits, args.mode, args.date)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         save_result(result, args.output)

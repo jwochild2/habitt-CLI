@@ -32,6 +32,6 @@ def measure_time(func):
         start = perf_counter()
         result = func(*args, **kwargs)
         elapsed = perf_counter() - start
-        logging.debug("%s: %.6f сек.", func.__name__, elapsed)
+        logging.debug("%s: %.6f с", func.__name__, elapsed)
         return result
     return wrapper

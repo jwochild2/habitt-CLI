@@ -15,7 +15,7 @@ def main():
     """Измеряет время фильтров и режимов на одинаковых данных"""
     today = date(2026, 12, 6)
     tracker = HabitTracker.from_json("data/habits.json")
-    # Увеличиваем список до 400 записей для замеров.
+    # Увеличиваем список до 400 записей для замеров
     habits = list(tracker) * 100
     category_filter = create_category_filter("здоровье")
     frequency_filter = create_frequency_filter(2, today)
@@ -35,12 +35,12 @@ def main():
         ("category", category_filter), ("frequency", frequency_filter)
     ]:
         seconds = timeit.timeit(lambda: habit_filter(habits), number=1000)
-        print(f"{name}: {seconds:.6f} сек.; {seconds:.6f} мс/вызов")
+        print(f"{name}: {seconds:.6f} с; {seconds:.6f} мс/вызов")
 
     print("\nСравнение режимов: 100 запусков каждого")
     for mode in ["process", "analyze", "stats"]:
         seconds = timeit.timeit(lambda: run_mode(mode), number=100)
-        print(f"{mode}: {seconds:.6f} сек.")
+        print(f"{mode}: {seconds:.6f} с")
 
 
 if __name__ == "__main__":
