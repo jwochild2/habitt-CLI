@@ -95,6 +95,23 @@ python3 -m pytest tests/ -v
 python3 -m coverage run --source=src,main -m pytest tests/
 python3 -m coverage report
 python3 profile_project.py
+echo '[]' > /tmp/empty.json
+python3 main.py -i /tmp/empty.json -o data/output.json -m stats
+echo $?
+python3 main.py -i data/missing.json -o data/output.json -m stats
+echo $?
+echo 'abc' > /tmp/wrong.json
+python3 main.py -i /tmp/wrong.json -o data/output.json -m stats
+echo $?
+python3 main.py -i data/habits.json -o data -m stats
+echo $?
+DEBUG и INFO
+python3 main.py -i data/habits.json -o data/output.json -m analyze -v
+ERROR 
+python3 main.py -i data/habits.json -o data/output.json -m process --category работа
+cat data/app.log
+python3 -c "from src.habitcli.analyzers.analyzer import completion_percent; print(completion_percent(3, 0))" - деление на 0
+профилировавшие - python3 profile_project.py
 ```
 
 13 тестов, покрытие 84%
