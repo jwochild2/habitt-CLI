@@ -111,7 +111,7 @@ ERROR
 python3 main.py -i data/habits.json -o data/output.json -m process --category работа
 cat data/app.log
 python3 -c "from src.habitcli.analyzers.analyzer import completion_percent; print(completion_percent(3, 0))" - деление на 0
-профилировавшие - python3 profile_project.py
+все аргументы - python3 main.py --help
 ```
 
 13 тестов, покрытие 84%
